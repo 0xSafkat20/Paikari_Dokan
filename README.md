@@ -89,3 +89,32 @@ verification remain pending. No external Git remote has been configured or pushe
 ## Next milestone
 Organizations, users, memberships, roles, branches, warehouses and tenant-isolation
 tests. Do not add real customer records before authorization is implemented.
+
+
+## Architecture at a Glance
+
+```mermaid
+flowchart LR
+    Staff[Wholesaler staff] --> UI[React status screen<br/>Milestone 1]
+    UI --> API[ASP.NET Core API<br/>.NET 10]
+    API --> EF[Entity Framework Core<br/>initial migration]
+    EF --> DB[(PostgreSQL)]
+    API --> Tests[API contract tests + CI]
+```
+
+## Why This Project
+
+Bangladeshi wholesalers (paikari) move large volumes to retailers on credit, with inventory, sales, and distribution tracked across notebooks and phone calls. PaikariFlow aims to give that workflow a proper system — starting, deliberately, with a tested foundation (API, database, migrations, contract tests, CI) before any business screens, so later inventory/sales/distribution milestones build on verified ground.
+
+## Current Status
+
+- ✅ Milestone 1 foundation source prepared: ASP.NET API, React status screen, PostgreSQL configuration, initial EF migration, API contract tests, CI
+- 🚧 Still in progress: milestone 1 acceptance is pending (see `docs/milestone-1-status.md` for verified results and environment blockers); authentication and business operations start in later milestones
+- ℹ️ Local/private development project; no production wholesalers or users
+
+## Roadmap
+
+1. Complete milestone 1 acceptance in a full Docker/.NET/Node environment.
+2. Authentication and role-based access.
+3. Inventory and product/catalog management.
+4. Sales orders, retailer credit (baki) tracking, and distribution/delivery workflows.
